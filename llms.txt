@@ -1,6 +1,6 @@
 # Quantum Learning Dissipation
 
-This repository studies causal processing of identical unknown pure qubits with all controller records restored or charged. In an ideal mean-work model, optimal classical-controller work deficit is Theta((ln N)^2), while a coherent register with ceil(log2(N+1)) qubits attains ln(N+1), in units of k_B T.
+This repository studies causal processing of identical unknown pure qubits with all controller records restored or charged. In an ideal mean-work model, optimal classical-controller work deficit is Theta((ln N)^2), while a coherent register of dimension N, or ceil(log2 N) persistent qubits, attains ln(N+1), in units of k_B T. This exact memory threshold allows unlimited classical side records and an ideal expected-work limit.
 
 ## Read the story
 - README.md: question, main bounds, interpretation, scope, and contact.
@@ -12,7 +12,8 @@ This repository studies causal processing of identical unknown pure qubits with 
 - science/classical_lower.md: inherited Haar posterior, entropy lower bound, and controller-entropy telescope.
 - science/learner.md: explicit centered unbiased estimator, exact conditional variance, and uniform expected-risk induction.
 - science/work_cycle.md: feedback extraction, state-independent cross-entropy erasure, random-seed return, and finite-horizon approximation.
-- science/coherent.md: sequential symmetric-state compression and the charged final reset.
+- science/coherent.md: sequential symmetric-state compression through arrival N−1 and the charged joint reset at arrival N.
+- science/coherent_memory.md: cut-by-cut entropy telescope, rank-constrained recovery, spin-sector leakage, and exact coherent dimension threshold.
 
 ## Attribution and learning
 - references/PRIORITY.md: closest sources, inherited ingredients, consequential differences, and coverage limits.
@@ -25,4 +26,4 @@ This repository studies causal processing of identical unknown pure qubits with 
 - verification/PLAN.md: claim-to-evidence map.
 - verification/check_science.py: deterministic finite checks and optional seeded simulation.
 
-Do not turn expected-risk bounds into high-probability claims; pure-state assumptions into noisy-source guarantees; ideal mean work into finite-power or entropy-bearing-battery performance; sufficient coherent memory into a minimum-memory theorem; or matching orders into optimal leading constants. The posterior identity and coherent Haar entropy benchmark are prior results. Numerical checks do not certify proofs, novelty, or hosted rendering.
+Do not turn expected-risk bounds into high-probability claims; pure-state assumptions into noisy-source guarantees; ideal mean work into finite-power or entropy-bearing-battery performance; the below-threshold memory bound into an exact work curve; or matching orders into optimal leading constants. The posterior identity and coherent Haar entropy benchmark are prior results. Numerical checks do not certify proofs, novelty, or hosted rendering.

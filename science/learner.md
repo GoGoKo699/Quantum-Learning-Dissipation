@@ -59,14 +59,14 @@ Let e = ||n-w||^2. Because n and w are unit vectors and b^2=1,
 ```math
 \mathbb E(b-c)^2=s^2+c^2 e,
 \qquad
-\left\|\frac{\boldsymbol w}{c}+\frac{2\boldsymbol u}{s}\right\|^2
+\left\lVert\frac{\boldsymbol w}{c}+\frac{2\boldsymbol u}{s}\right\rVert^2
 =\frac1{c^2}+\frac4{s^2}.
 ```
 
 Subtracting the squared conditional mean from the second moment yields the exact variance
 
 ```math
-\mathbb E\!\left[\|\boldsymbol g-\boldsymbol n\|^2\mid\text{past}\right]
+\mathbb E\!\left[\lVert\boldsymbol g-\boldsymbol n\rVert^2\mid\text{past}\right]
 =4+\frac{s^2}{c^2}+\frac{4c^2}{s^2}e.
 ```
 
@@ -78,7 +78,7 @@ For any vector v, its normalization w satisfies ||w-n|| <= 2||v-n||; at v=0 the 
 
 ```math
 R_t=\left(1-\frac1t\right)^2R_{t-1}
-+\frac1{t^2}\mathbb E\!\left[\|\boldsymbol g_t-\boldsymbol n\|^2\right].
++\frac1{t^2}\mathbb E\!\left[\lVert\boldsymbol g_t-\boldsymbol n\rVert^2\right].
 ```
 
 For t at most 64, s^2=c^2=1/2 and the variance is 5+4e <= 21. Since the coefficient of R_0 vanishes at t=1, induction gives R_t <= 21/t throughout these rounds.
@@ -104,7 +104,7 @@ Let q_t denote the minus-outcome probability for the chosen probe. Averaging the
 
 ```math
 \mathbb E q_t
-=\frac{1-c_t}{2}+\frac{c_t}{4}\mathbb E\|\boldsymbol n-\boldsymbol w_t\|^2.
+=\frac{1-c_t}{2}+\frac{c_t}{4}\mathbb E\lVert\boldsymbol n-\boldsymbol w_t\rVert^2.
 ```
 
 For t at least 65 this is at most 16/t + 21/(t-1), hence at most 38/t. Use the trivial bound one in the first 76 rounds. The cumulative expected probe infidelity is therefore at most 76 + 38 ln N. Combined with the inherited posterior-based logarithmic lower bound, this determines its optimal order for qubits.

@@ -2,9 +2,9 @@
 
 Keep the scientific account in topic-based `science/` pages. `science/MODEL.md` owns the operational assumptions, `science/results.md` owns the result summary, and each proof has one canonical home. Keep the README, learning route, bibliography, and finite-check documentation aligned with those sources.
 
-Preserve the fixed unknown pure-qubit source, the specimen-release deadline, complete controller return, and the ideal expected-work convention unless a new result explicitly changes them. Do not infer a high-probability theorem, robustness to fixed mixedness or noise, finite-power performance, optimal leading constants, minimum coherent memory, or efficient gate compilation from the present bounds.
+Preserve the fixed unknown pure-qubit source, the specimen-release deadline, complete controller return, and the ideal expected-work convention unless a new result explicitly changes them. Do not infer a high-probability theorem, robustness to fixed mixedness or noise, finite-power performance, optimal leading constants, the exact below-threshold work curve, or efficient gate compilation from an information-theoretic construction.
 
-Credit the inherited Haar-posterior entropy bound, Gibbs entropy identity, adaptive learning/work-extraction connection, and symmetric-subspace entropy benchmark. Keep the new centered estimator and causal work comparison distinguishable from those foundations. Do not promote a finite check to a universal proof or a scoped literature comparison to exhaustive priority certification.
+Credit the inherited Haar-posterior entropy bound, Gibbs entropy identity, adaptive learning/work-extraction connection, and symmetric-subspace entropy benchmark. Keep the new centered estimator, causal work comparison, and exact persistent work-memory threshold distinguishable from those foundations. Do not promote a finite check to a universal proof or a scoped literature comparison to exhaustive priority certification.
 
 The educational anchor is John Watrous, The Theory of Quantum Information (2018). Maintain exactly 30 project-intrinsic milestones with questions, targets, dependencies, connections, and source routes. Personal coaching and learner records do not belong here. Preserve the purpose/contact wording and keep private editorial or collaboration-process records outside this repository.
 
