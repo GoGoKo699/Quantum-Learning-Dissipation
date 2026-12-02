@@ -27,7 +27,7 @@ The [coherent construction](science/coherent.md) uses a persistent register of d
 \Delta W_{\mathrm Q}^{\rm opt}(N)=k_{\mathrm B}T\ln(N+1).
 ```
 
-The [memory converse](science/coherent_memory.md) gives an explicit excess work deficit for each smaller register. In units of $`k_{\rm B}T`$, a dimension cap $`D<N`$ costs at least
+The [memory converse](science/coherent_memory.md) gives an explicit excess work deficit for each smaller register. In units of $`k_{\rm B}T`$, a dimension cap $`D\lt N`$ costs at least
 
 ```math
 \sum_{t=D+1}^{N}\frac{2(t-D)}{t^2(t+1)}

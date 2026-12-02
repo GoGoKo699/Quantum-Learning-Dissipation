@@ -59,7 +59,7 @@ additional nats above ln(N+1), with an empty sum for D at least N. This estimate
 For every fixed unit Bloch vector n, the learner produces an unconstrained estimate v_t and a pure-state direction w_(t+1) with
 
 ```math
-\mathbb E_{\boldsymbol n}\|\boldsymbol v_t-\boldsymbol n\|^2\le\frac{21}{t},
+\mathbb E_{\boldsymbol n}\lVert\boldsymbol v_t-\boldsymbol n\rVert^2\le\frac{21}{t},
 \qquad
 \mathbb E_{\boldsymbol n}\frac{1-\boldsymbol n\cdot\boldsymbol w_{t+1}}2\le\frac{21}{t}.
 ```

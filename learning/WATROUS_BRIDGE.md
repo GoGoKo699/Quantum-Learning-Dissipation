@@ -48,7 +48,7 @@ Suppose the current estimate w happens to equal the true direction n. The learne
 The centered update subtracts the predicted mean c from the outcome b. Averaging the four tangent choices and the binary outcome gives E g = n. Its variance at exact alignment is
 
 ```math
-\mathbb E\|\boldsymbol g-\boldsymbol n\|^2=4+\frac{s^2}{c^2}.
+\mathbb E\lVert\boldsymbol g-\boldsymbol n\rVert^2=4+\frac{s^2}{c^2}.
 ```
 
 There is no inverse-squared-tilt divergence in this aligned case. Away from alignment, the additional variance is 4 c-squared times the squared direction error divided by s-squared. The proof chooses the decreasing tilt so that this error-dependent contribution can be absorbed into the 1/t risk induction. This is the reason to study the exact conditional moments before trying a numerical optimizer.
