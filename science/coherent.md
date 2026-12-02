@@ -1,6 +1,6 @@
 # Streaming coherent compression and the exact entropy benchmark
 
-[Model](MODEL.md) · [Results](results.md) · [Sources](../references/PRIORITY.md)
+[Model](MODEL.md) · [Results](results.md) · [Minimum memory](coherent_memory.md) · [Sources](../references/PRIORITY.md)
 
 ## The global lower bound is inherited
 
@@ -17,14 +17,14 @@ The symmetric-subspace formula and its use as a Haar erasure/work benchmark are 
 
 ## A causal compressor
 
-Reserve a register M of dimension at least N+1, initially |0>. For a pure qubit |psi> = alpha|0> + beta|1>, define
+Reserve a register M of dimension N, initially |0>. For a pure qubit |psi> = alpha|0> + beta|1> and t at most N−1, define
 
 ```math
 |C_t(\psi)\rangle
 =\sum_{k=0}^t\sqrt{\binom tk}\,\alpha^{t-k}\beta^k|k\rangle_M.
 ```
 
-Suppose that after t-1 arrivals M holds C_(t-1). In M tensor S_t, the following t+1 states are orthonormal:
+Suppose that before arrival t, M holds C_(t-1). For t from 1 through N, the following t+1 states in M tensor S_t are orthonormal:
 
 ```math
 |v_{t,k}\rangle
@@ -33,28 +33,28 @@ Suppose that after t-1 arrivals M holds C_(t-1). In M tensor S_t, the following 
 \qquad 0\le k\le t,
 ```
 
-where a term with zero coefficient is omitted. Their orthonormality follows from their disjoint computational supports and unit norms. The actual input has the expansion
+where a term with zero coefficient is omitted. Their orthonormality follows from their disjoint computational supports and unit norms. The actual input has the expansion below. For t=N, interpret C_N as its column of symmetric-basis amplitudes when writing the expansion, since M alone has room for only N levels.
 
 ```math
 |C_{t-1}(\psi)\rangle|\psi\rangle
 =\sum_{k=0}^t\sqrt{\binom tk}\,\alpha^{t-k}\beta^k|v_{t,k}\rangle.
 ```
 
-Choose a known unitary U_t sending every v_(t,k) to |k>_M|0>_S. An isometry between these equal-dimensional orthonormal sets extends to a unitary on the whole fixed register. It is independent of alpha and beta. It produces
+For t at most N−1, choose a known unitary U_t sending every v_(t,k) to |k>_M|0>_S. An isometry between these equal-dimensional orthonormal sets extends to a unitary on the whole fixed register. It is independent of alpha and beta. It produces
 
 ```math
 U_t\bigl(|C_{t-1}(\psi)\rangle|\psi\rangle\bigr)
 =|C_t(\psi)\rangle|0\rangle.
 ```
 
-The just-processed specimen is now pure and independent of M. Expand it isothermally to I/2, extracting k_B T ln 2, and discard it. Only M persists. This induction gives a genuinely sequential protocol, rather than a collective operation postponed until all samples have arrived.
+The just-processed specimen is now pure and independent of M. Expand it isothermally to I/2, extracting k_B T ln 2, and discard it. Only M persists. This induction releases each of the first N−1 specimens before its successor arrives.
 
-## Pay for the memory at the end
+## Close the cycle on the last arrival
 
-The Haar average of C_N is the maximally mixed state on its N+1-dimensional active subspace. This follows either from the compression isometry and the Haar moment identity or from direct integration of the binomial amplitudes. Thus the optimal ensemble reset costs k_B T ln(N+1).
+With specimen $`S_N`$ present, the $`N+1`$ known vectors $`v_{N,k}`$ span the active subspace of the joint system $`M S_N`$. It fits in the joint dimension $`2N`$. The [Haar moment identity](classical_lower.md#2-the-inherited-posterior-identity) makes the Haar input uniform on this subspace. For every fixed input, one may first depolarize within the same subspace at zero energy exchange, using a fresh randomizer and returning it to the bath. This produces the same known uniform state for each input.
 
-To make the construction uniform over each fixed unknown input, first depolarize M within its known active subspace at zero Hamiltonian, using a fresh thermal randomizer that is then discarded. The resulting state is exactly I/(N+1) on that subspace for every input. For the Haar average this operation changes nothing; for a particular pure state it discards unused information at zero energy exchange. Reset this known mixed state quasistatically to the original |0>. The same reset cost therefore applies to every input, and M is returned pure and decoupled.
+Reset the uniform joint state to the pure product with both registers in their zero basis states. This takes ideal work $`k_{\rm B}T\ln(N+1)`$. A known basis change and the usual quasistatic reset implement this on the active subspace. Then expand the outgoing specimen to $`I/2`$, extracting $`k_{\rm B}T\ln 2`$ in the same round. The initially pure memory is returned and the last specimen leaves. Including the work from the first $`N-1`$ pure specimens, the net dimensionless deficit is $`\ln(N+1)`$ for each fixed pure input.
 
-The net deficit is ln(N+1), matching both the Bayes and minimax lower bounds. A qubit realization needs ceil(log_2(N+1)) persistent qubits, with unused basis states kept empty. No quantum register other than M carries input information through a causal cut. Fresh bath resources and the final erasure are not omitted.
+For $`N=1`$, the persistent register is trivial and the last-round cycle already gives the optimum. For any $`N`$, only $`N`$ levels cross a boundary; the $`N+1`$ active levels occur jointly with the last specimen while it is accessible. The [memory converse](coherent_memory.md) shows that fewer than $`N`$ persistent levels cannot achieve the same expected work, even with unrestricted returned classical records.
 
 The compressor is a standard symmetric-state/Schur-compression mechanism made explicit for this chronological task. Its information-theoretic memory bound does not include a claimed optimal gate synthesis, geometric locality, protected storage, or finite-power implementation.

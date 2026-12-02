@@ -10,12 +10,13 @@ The single educational anchor is John Watrous, **The Theory of Quantum Informati
 |---|---|---|
 | Chapter 2, basic notions; measurements and instruments | A measurement effect gives a probability, while an instrument also specifies the remaining state | [Classical histories](../science/classical_lower.md), [feedback cycle](../science/work_cycle.md) |
 | Chapter 2, channels and their representations | A complete operation includes ancillas, records, and discarded systems | [Operational model](../science/MODEL.md) |
-| Chapter 5, quantum entropy and source coding | Entropy of a classical-quantum state, subadditivity, and relative entropy | [Controller entropy telescope](../science/classical_lower.md#3-the-controller-entropy-must-telescope) |
+| Chapter 3, similarity and distance among states and channels | Fidelity and its behaviour under a measurement | [Spin leakage and recoverability](../science/coherent_memory.md#a-smaller-register-forces-lower-sector-leakage) |
+| Chapter 5, quantum entropy and source coding | Entropy of a classical-quantum state, subadditivity, conditional entropy, and relative entropy | [Controller entropy telescope](../science/classical_lower.md#3-the-controller-entropy-must-telescope), [correlations across cuts](../science/coherent_memory.md#each-cut-charges-lost-correlations) |
 | Chapter 7, permutation invariance and unitarily invariant measures; especially symmetric subspaces and Haar averages | The average of identical pure-state copies is a normalized symmetric projector | [Posterior](../science/classical_lower.md#2-the-inherited-posterior-identity), [coherent compression](../science/coherent.md) |
 
 Chapter 7's permutation-operator and Haar-measure sections are the main representation-theory bridge. The project needs the symmetric representation of qubits, not the entire general representation-theory machinery. The entropy convention here is natural logarithms; a book formula in bits must be multiplied by ln 2 before it enters an energy expression.
 
-The textbook does not establish this project's thermodynamic model or adaptive estimator. The Gibbs entropy balance is a separate thermodynamic input, attributed to Reeb and Wolf in [related work](../references/PRIORITY.md). The exact Haar-posterior identity and its entropy bound are attributed to Hayashi, Dasgupta, and Warsi. Conditional expectations and the elementary stochastic-approximation calculation are developed in the project itself.
+The textbook does not establish this project's thermodynamic model or adaptive estimator. The Gibbs entropy balance is a separate thermodynamic input, attributed to Reeb and Wolf in [related work](../references/PRIORITY.md). The exact Haar-posterior identity and its entropy bound are attributed to Hayashi, Dasgupta, and Warsi. Junge and colleagues supply the strengthened data-processing bound used in the [coherent-memory converse](../science/coherent_memory.md). Conditional expectations and the elementary stochastic-approximation calculation are developed in the project itself.
 
 ## Translate the notation
 
@@ -52,14 +53,14 @@ The centered update subtracts the predicted mean c from the outcome b. Averaging
 
 There is no inverse-squared-tilt divergence in this aligned case. Away from alignment, the additional variance is 4 c-squared times the squared direction error divided by s-squared. The proof chooses the decreasing tilt so that this error-dependent contribution can be absorbed into the 1/t risk induction. This is the reason to study the exact conditional moments before trying a numerical optimizer.
 
-## Worked example 3: returning a compressed memory
+## Worked example 3: use the last specimen during the reset
 
-For two identical qubits, the symmetric sector has basis |00>, (|01>+|10>)/sqrt(2), |11>. A coherent compressor stores its three amplitudes in a three-dimensional register while releasing a pure specimen at each step. The Haar average of this memory is I/3, so its final ideal erasure costs k_B T ln 3. The memory is not free merely because its state is pure conditional on the unknown source; the controller does not know that conditional pure state.
+For two arrivals, the memory at the only internal boundary can store the first specimen in two levels. When the second arrives, their joint symmetric support has three basis vectors: |00>, (|01>+|10>)/sqrt(2), and |11>. The Haar state is uniform on this support. Reset the joint state to a pure product at cost ln 3 in dimensionless work, then expand the outgoing specimen to recover ln 2. The first expansion also yielded ln 2, giving net work 2 ln 2 − ln 3 with the memory returned.
 
-The [streaming construction](../science/coherent.md) generalizes this observation to a sector of dimension N+1 and explicitly returns the register. The known-state benchmark and the unknown-state benchmark differ because the available classical description differs, not because entropy stops obeying the second law.
+Why is one retained level, plus a classical record, insufficient? Two Haar-correlated specimens have mutual information 2 ln 2 − ln 3. The controller loses some of this information when the first specimen passes entirely into a classical record. In the general [memory proof](../science/coherent_memory.md), a recovery channel can only factor through rank-constrained Kraus operators. Recovery from a one-level register creates a lower-spin probability of at least 1/6 at this cut, hence a work deficit at least ln 3 + 1/6. The classical Haar posterior in Example 1 gives a stronger bound for this two-round case. The spin bound applies to every coherent dimension, including cases with partially retained quantum information.
 
 ## A connected reading route
 
-Use milestones M01–M12 to assemble states, instruments, entropy, Haar averaging, and the work convention. M13–M18 then prove the lower bound. M19–M26 build the learner and its fully charged classical implementation. M27–M30 establish the coherent comparison, reproduce the checks, and separate the contribution from inherited ingredients.
+Use milestones M01–M12 to assemble states, instruments, entropy, Haar averaging, and the work convention. M13–M18 then prove the lower bound. M19–M26 build the learner and its fully charged classical implementation. M27–M30 establish the last-round reset, derive the dimension threshold from correlations across cuts, and check the distinction between the exact and below-threshold results.
 
 The milestones are shared understanding targets. They contain no personal assessment, answer key, or progress record. Readers already comfortable with channels and entropy can begin directly at [the classical converse](../science/classical_lower.md) and [the learner proof](../science/learner.md).

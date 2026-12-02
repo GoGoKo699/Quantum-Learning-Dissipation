@@ -20,7 +20,9 @@ The first command after installation performs deterministic seeded finite tests.
 
 The conditional-moment test sums the four tangent choices and both binary outcomes exactly in floating-point arithmetic for 640 direction/time cases. It compares the resulting mean and variance against the formulas in [the learner proof](../science/learner.md). It tests the induction inequality for rounds 65 through 19999 and the entropy-sum identity at several horizons.
 
-The coherent checks build the orthonormal input vectors for rounds 1 through 18, compare their explicit binomial amplitudes with the input tensor product, and independently integrate the compressed density matrix over a sphere quadrature for horizons 1 through 14. They do not materialize an optimal primitive-gate compiler.
+The coherent checks build the orthonormal input vectors in joint dimension 2t for rounds 1 through 18, compare their explicit binomial amplitudes with the input tensor product, and independently integrate the compressed density matrix over a sphere quadrature for horizons 1 through 14.
+
+The [memory checks](../science/coherent_memory.md) compare the spin projectors with the explicit last-arrival embeddings for dimensions 2 through 18 and test the adjoint spin spectrum for dimensions 2 through 8. They verify the leakage identity on 170 unital channels formed by block projection of the input and an isometric decoder, over every coherent dimension cap in the test range. The universal recovery and work bounds follow from the written argument.
 
 The recorded run has maximum mean-identity error below 2e-14, relative variance error below 9e-15, isometry error below 5e-16, compression-vector error below 4e-16, and Haar-average error below 4e-15. The exact tolerances are in the script; small floating-point differences across platforms are expected.
 

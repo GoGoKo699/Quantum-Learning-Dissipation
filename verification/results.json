@@ -5,7 +5,13 @@
     "max_relative_variance_error": 8.41886592770666e-15,
     "max_isometry_error": 4.440892098500626e-16,
     "max_compression_error": 3.1580872418707985e-16,
-    "max_haar_average_error": 3.0818665290214484e-15
+    "max_haar_average_error": 3.0818665290214484e-15,
+    "spin_projection_cases": 17,
+    "spin_spectrum_cases": 7,
+    "rank_limited_leakage_cases": 170,
+    "max_spin_projection_error": 4.779281236800426e-16,
+    "max_spin_spectrum_error": 7.815970093361102e-14,
+    "max_spin_leakage_error": 2.220446049250313e-16
   },
   "status": "passed",
   "scope": "Finite algebraic and quadrature checks; mathematical proofs are separate.",
