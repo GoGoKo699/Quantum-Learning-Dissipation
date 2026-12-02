@@ -57,10 +57,10 @@ The lower sector has probability zero before the memory channel. Its probability
 
 ## A smaller register forces lower-sector leakage
 
-Let $`\Lambda:A\to M`$ be a memory channel with a classical output and a quantum output of dimension at most $`D`$ for each classical value. Denote the mutual information loss by $`\delta`$. Apply [universal recovery](../references/PRIORITY.md#coherent-memory-and-correlation-compression) for relative-entropy data processing to $`\omega_{AB}`$ and $`\omega_A\otimes\omega_B`$ under $`\Lambda\otimes\operatorname{id}_B`$. The rotated Petz maps for a product reference and this local channel factor as maps on $`M`$ tensored with the identity on $`B`$. Their average supplies a recovery $`\mathcal R:M\to A`$ such that $`\Phi=\mathcal R\circ\Lambda`$ fixes $`I/d`$ and
+Let $`\Lambda:A\to M`$ be a memory channel with a classical output and a quantum output of dimension at most $`D`$ for each classical value. Denote the mutual information loss by $`\delta`$. Apply [universal recovery](../references/PRIORITY.md#coherent-memory-and-correlation-compression) for relative-entropy data processing to $`\omega_{AB}`$ and $`\omega_A\otimes\omega_B`$ under $`\Lambda\otimes\mathrm{id}_B`$. The rotated Petz maps for a product reference and this local channel factor as maps on $`M`$ tensored with the identity on $`B`$. Their average supplies a recovery $`\mathcal R:M\to A`$ such that $`\Phi=\mathcal R\circ\Lambda`$ fixes $`I/d`$ and
 
 ```math
-\delta\ge -2\ln F\bigl(\omega_{AB},(\Phi\otimes\operatorname{id}_B)(\omega_{AB})\bigr),
+\delta\ge -2\ln F\bigl(\omega_{AB},(\Phi\otimes\mathrm{id}_B)(\omega_{AB})\bigr),
 ```
 
 where $`F`$ is root fidelity. For finite records, the memory and recovery each have a Kraus representation per classical value. Composing these representations gives Kraus operators $`K_k`$ for $`\Phi`$ of rank at most $`D`$, regardless of how many classical outcomes occur. The bound below is uniform in the size of this record, so it survives the finite-controller limits in the model.
@@ -69,25 +69,27 @@ For an operator $`K`$ on $`A`$, the commutators with the three $`J_a`$ are the g
 
 ```math
 \sum_a\lVert[J_a,K]\rVert_2^2
-\ge 2\left(\lVert K\rVert_2^2-\frac{|\operatorname{Tr}K|^2}{d}\right).
+\ge 2\left(\lVert K\rVert_2^2-\frac{|\mathrm{Tr}K|^2}{d}\right).
 ```
 
-The trace bound $`|\operatorname{Tr}K_k|\le\lVert K_k\rVert_1\le \sqrt D\,\lVert K_k\rVert_2`$ follows by Cauchy–Schwarz on the nonzero singular values. Trace preservation gives $`\sum_k\lVert K_k\rVert_2^2=d`$. Expanding the commutator norms and using trace preservation and unitality gives
+The trace bound $`|\mathrm{Tr}K_k|\le\lVert K_k\rVert_1\le \sqrt D\,\lVert K_k\rVert_2`$ follows by Cauchy–Schwarz on the nonzero singular values. Trace preservation gives $`\sum_k\lVert K_k\rVert_2^2=d`$. Expanding the commutator norms and using trace preservation and unitality gives
 
 ```math
-\begin{aligned}
-G
-&=\sum_a\bigl[\operatorname{Tr}J_a^2-
-                     \operatorname{Tr}(J_a\Phi(J_a))\bigr]\\
-&=\frac12\sum_{a,k}\lVert[J_a,K_k]\rVert_2^2
+G=\sum_a\bigl[\mathrm{Tr}J_a^2-
+                     \mathrm{Tr}(J_a\Phi(J_a))\bigr].
+```
+
+The commutator bound then gives
+
+```math
+G=\frac12\sum_{a,k}\lVert[J_a,K_k]\rVert_2^2
 \;\ge\; d-D .
-\end{aligned}
 ```
 
-For $`\widetilde\omega=(\Phi\otimes\operatorname{id}_B)(\omega)`$, use $`\operatorname{Tr}(\sigma_a\sigma_b)=2\delta_{ab}`$ and $`\operatorname{Tr}(\Pi_-\omega)=0`$ to obtain
+For $`\widetilde\omega=(\Phi\otimes\mathrm{id}_B)(\omega)`$, use $`\mathrm{Tr}(\sigma_a\sigma_b)=2\delta_{ab}`$ and $`\mathrm{Tr}(\Pi_-\omega)=0`$ to obtain
 
 ```math
-p_-=\operatorname{Tr}(\Pi_-\widetilde\omega)
+p_-=\mathrm{Tr}(\Pi_-\widetilde\omega)
 =\frac{2G}{d^2(d+1)}.
 ```
 
